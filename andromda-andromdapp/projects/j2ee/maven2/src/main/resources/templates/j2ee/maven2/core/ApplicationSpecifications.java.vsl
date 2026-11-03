@@ -68,7 +68,7 @@ public class ${stringUtils.capitalize($applicationId)}Specifications {
 
         if(joinAttributes.length == 1) {
             return (root, cq, cb) -> {
-                return cb.like(root.get(joinAttributes[0]), "%" + attributeValue + "%");
+                return cb.equal(cb.upper(root.<String>get(joinAttributes[0])), attributeValue.toUpperCase());
             };
         }
         
@@ -84,7 +84,7 @@ public class ${stringUtils.capitalize($applicationId)}Specifications {
                 for(int i = 1; i < len-1; i++) {
                     p = p.get(joinAttributes[i]);
                 }
-                return cb.like(p.get(joinAttributes[len-1]), "%" + attributeValue + "%");
+                return cb.equal(cb.upper(p.<String>get(joinAttributes[len-1])), attributeValue.toUpperCase());
             };
         } else {
             return null;
@@ -95,7 +95,7 @@ public class ${stringUtils.capitalize($applicationId)}Specifications {
 
         if(joinAttributes.length == 1) {
             return (root, cq, cb) -> {
-                return cb.like(root.get(joinAttributes[0]), "%" + attributeValue + "%");
+                return cb.equal(root.get(joinAttributes[0]), attributeValue);
             };
         }
         
@@ -111,7 +111,7 @@ public class ${stringUtils.capitalize($applicationId)}Specifications {
                 for(int i = 1; i < len-1; i++) {
                     p = p.get(joinAttributes[i]);
                 }
-                return cb.like(p.get(joinAttributes[len-1]), "%" + attributeValue + "%");
+                return cb.equal(p.get(joinAttributes[len-1]), attributeValue);
             };
         } else {
             return null;

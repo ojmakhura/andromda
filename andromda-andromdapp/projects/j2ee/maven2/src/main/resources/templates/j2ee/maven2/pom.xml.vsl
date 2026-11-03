@@ -90,7 +90,7 @@
 #else
         <system></system>
 #end
-#if ($stringUtils.isNotBlank($ciUrl) && !$ciSystem.equals('$ciUrl'))
+#if ($stringUtils.isNotBlank($ciUrl) && !$ciUrl.equals('$ciUrl'))
         <url>$ciUrl</url>
 #else
         <url></url>
@@ -447,7 +447,7 @@
             </dependency>
             <!-- Hibernate Jcache -->
 		    <dependency>
-		      <groupId>org.hibernate</groupId>
+		      <groupId>org.hibernate.orm</groupId>
 		      <artifactId>hibernate-jcache</artifactId>
 		      <version>${hibernate.version}</version>
 			    <scope>provided</scope>
@@ -1124,7 +1124,7 @@
             <dependency>
                 <groupId>org.projectlombok</groupId>
                 <artifactId>lombok</artifactId>
-                <version>1.18.34</version>
+                <version>${lombok.version}</version>
             </dependency>
 #end
         </dependencies>
@@ -1355,6 +1355,8 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <stagingDirectory>${project.build.outputDirectory}/target/site</stagingDirectory>
 #if ($hibernate || $spring || $ejb3)
+#if ($databaseType.equals("h2") || $databaseType.equals("hypersonic") || $databaseType.equals("derby") || $databaseType.equals("javadb"))
+## The database itself is embedded, so test against it directly
 #if ($h2)
         <testdb.groupId>com.h2database</testdb.groupId>
         <testdb.artifactId>h2</testdb.artifactId>
@@ -1363,19 +1365,36 @@
         <testdb.groupId>org.hsqldb</testdb.groupId>
         <testdb.artifactId>hsqldb</testdb.artifactId>
         <testdb.version>2.3.2</testdb.version>
-#elseif ($derby)
+#else
         <testdb.groupId>org.apache.derby</testdb.groupId>
         <testdb.artifactId>derby</testdb.artifactId>
         <testdb.version>10.9.1.0</testdb.version>
 #end
-#if ($testDatabase.equals("h2")||$testDatabase.equals("hypersonic")||$testDatabase.equals("derby"))
         <testdb.driver>$${jdbc.driver}</testdb.driver>
         <testdb.dialect>$${jdbc.dialect}</testdb.dialect>
         <testdb.url>$${jdbc.url}</testdb.url>
         <testdb.username>$${jdbc.username}</testdb.username>
         <testdb.password>$${jdbc.password}</testdb.password>
+#elseif ($testDatabase.equals("hypersonic"))
+        <testdb.groupId>org.hsqldb</testdb.groupId>
+        <testdb.artifactId>hsqldb</testdb.artifactId>
+        <testdb.version>2.3.2</testdb.version>
+        <testdb.driver>org.hsqldb.jdbcDriver</testdb.driver>
+        <testdb.dialect>org.hibernate.dialect.HSQLDialect</testdb.dialect>
+        <testdb.url>jdbc:hsqldb:mem:${application.id}</testdb.url>
+        <testdb.username>sa</testdb.username>
+        <testdb.password></testdb.password>
+#elseif ($testDatabase.equals("derby"))
+        <testdb.groupId>org.apache.derby</testdb.groupId>
+        <testdb.artifactId>derby</testdb.artifactId>
+        <testdb.version>10.9.1.0</testdb.version>
+        <testdb.driver>org.apache.derby.jdbc.EmbeddedDriver</testdb.driver>
+        <testdb.dialect>org.hibernate.dialect.DerbyDialect</testdb.dialect>
+        <testdb.url>jdbc:derby:memory:${application.id};create=true</testdb.url>
+        <testdb.username>sa</testdb.username>
+        <testdb.password>sa</testdb.password>
 #else
-## Always use H2 for testdb because it can emulate most major DBMSs
+## Use H2 for testdb because it can emulate most major DBMSs
         <testdb.groupId>com.h2database</testdb.groupId>
         <testdb.artifactId>h2</testdb.artifactId>
         <testdb.version>2.4.240</testdb.version>
@@ -1556,7 +1575,12 @@
 #end
 #if ($spring || $hibernate || $ejb3)
         <!-- Set andromda.xml hibernateVersion=7, sessionFactory and localTransactionManager to hibernate4.-->
-        <!-- <hibernate.version>7.1.10.Final</hibernate.version> -->
+#if (!$spring)
+        <hibernate.version>7.1.10.Final</hibernate.version>
+#end
+#end
+#if (!$spring)
+        <lombok.version>1.18.34</lombok.version>
 #end
 #if ($jetty || !$webservice.equals("none"))
         <!-- v 9.x only supports JDK7 and you cannot configure jetty.port from maven.-->

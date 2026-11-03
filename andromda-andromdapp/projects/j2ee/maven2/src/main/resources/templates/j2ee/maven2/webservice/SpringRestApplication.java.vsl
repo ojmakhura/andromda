@@ -2,13 +2,17 @@ package ${applicationPackage};
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+#if (!$transactionPersistenceType.equals("none") || $cxf)
 import org.springframework.context.annotation.Import;
+#end
 import org.springframework.data.web.config.EnableSpringDataWebSupport;
 import org.springframework.data.web.config.EnableSpringDataWebSupport.PageSerializationMode;
 
 @SpringBootApplication
 @EnableSpringDataWebSupport(pageSerializationMode = PageSerializationMode.VIA_DTO)
+#if (!$transactionPersistenceType.equals("none") || $cxf)
 @Import(SharedAutoConfiguration.class)
+#end
 public class SpringRestApplication {
 
 	public static void main(String[] args) {

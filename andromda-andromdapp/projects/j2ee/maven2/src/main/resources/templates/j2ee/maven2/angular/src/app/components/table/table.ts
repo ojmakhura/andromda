@@ -24,7 +24,6 @@ import { Page } from '@app/models/page.model';
 import { SelectionType } from '@app/models/selection-type.model';
 import { TranslateModule } from '@ngx-translate/core';
 import { MaterialModule } from "@app/material.module";
-import { sign } from 'crypto';
 
 @Component({
   selector: 'app-table',
@@ -76,6 +75,8 @@ export class TableComponent<T> implements OnInit, OnDestroy, AfterViewInit {
         const data: T[] = <T[]>this.dataSignal();
         this.dataSource = new MatTableDataSource(data || []);
         this.dataSource.sort = this.tableSort;
+        // Client side paging, the server side paged case is driven by tableLoadEmitter
+        this.dataSource.paginator = this.tablePaginator;
         this.totalElements = (data?.length || 0);
       } else {
         const page = <Page<T>>this.dataSignal() || new Page<T>();

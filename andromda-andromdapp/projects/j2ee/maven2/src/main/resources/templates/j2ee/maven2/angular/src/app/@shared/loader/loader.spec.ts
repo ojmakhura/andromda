@@ -1,71 +1,46 @@
-import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
-import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { MaterialModule } from '@app/material.module';
 import { Loader } from './loader';
 
 describe('Loader', () => {
-  let component: Loader;
   let fixture: ComponentFixture<Loader>;
 
-  beforeEach(waitForAsync(() => {
-    TestBed.configureTestingModule({
-      imports: [
-        BrowserAnimationsModule,
-        MaterialModule
-      ],
-      declarations: [Loader]
-    })
-    .compileComponents();
-  }));
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [Loader],
+    }).compileComponents();
 
-  beforeEach(() => {
     fixture = TestBed.createComponent(Loader);
-    component = fixture.componentInstance;
     fixture.detectChanges();
   });
 
   it('should not be visible by default', () => {
-    // Arrange
-    const element = fixture.nativeElement;
-    const div = element.querySelectorAll('div')[0];
-
-    // Assert
-    expect(div.getAttribute('hidden')).not.toBeNull();
+    const element: HTMLElement = fixture.nativeElement;
+    expect(element.querySelector('.loader-overlay')).toBeNull();
   });
 
-  it('should be visible when app is loading', () => {
-    // Arrange
-    const element = fixture.nativeElement;
-    const div = element.querySelectorAll('div')[0];
-
-    // Act
-    fixture.componentInstance.isLoading = true;
+  it('should be visible when loading', () => {
+    fixture.componentRef.setInput('isLoading', true);
     fixture.detectChanges();
 
-    // Assert
-    expect(div.getAttribute('hidden')).toBeNull();
+    const element: HTMLElement = fixture.nativeElement;
+    expect(element.querySelector('.loader-overlay')).not.toBeNull();
   });
 
   it('should not display a message by default', () => {
-    // Arrange
-    const element = fixture.nativeElement;
-    const span = element.querySelectorAll('span')[0];
+    fixture.componentRef.setInput('isLoading', true);
+    fixture.detectChanges();
 
-    // Assert
-    expect(span.textContent).toBe('');
+    const element: HTMLElement = fixture.nativeElement;
+    expect(element.querySelector('.loader-message')).toBeNull();
   });
 
   it('should display specified message', () => {
-    // Arrange
-    const element = fixture.nativeElement;
-    const span = element.querySelectorAll('span')[0];
-
-    // Act
-    fixture.componentInstance.message = 'testing';
+    fixture.componentRef.setInput('isLoading', true);
+    fixture.componentRef.setInput('message', 'testing');
     fixture.detectChanges();
 
-    // Assert
-    expect(span.textContent).toBe('testing');
+    const element: HTMLElement = fixture.nativeElement;
+    expect(element.querySelector('.loader-message')?.textContent?.trim()).toBe('testing');
   });
 });

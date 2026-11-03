@@ -41,7 +41,7 @@ export const AppEnvStore = signalStore(
       getEnv: rxMethod<void>(
         switchMap(() => {
           patchState(store, { loading: true });
-          return fetch('/env.json')
+          return fetch('env.json')
             .then((response) => response.json())
             .then((env) => {
               patchState(store, { env, loading: false, error: false });

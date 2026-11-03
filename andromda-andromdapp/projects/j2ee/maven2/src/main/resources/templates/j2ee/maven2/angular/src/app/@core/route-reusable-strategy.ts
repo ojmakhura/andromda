@@ -8,18 +8,36 @@ import { Injectable } from '@angular/core';
  */
 @Injectable()
 export class RouteReusableStrategy extends RouteReuseStrategy {
+  private readonly handles = new Map<string, DetachedRouteHandle>();
+
   public shouldDetach(route: ActivatedRouteSnapshot): boolean {
-    return false;
+    return Boolean(route.routeConfig?.data?.['reuse']);
   }
 
-  public store(route: ActivatedRouteSnapshot, detachedTree: DetachedRouteHandle | null): void {}
+  public store(route: ActivatedRouteSnapshot, detachedTree: DetachedRouteHandle | null): void {
+    const key = this.key(route);
+    if (!key) {
+      return;
+    }
+    if (detachedTree) {
+      this.handles.set(key, detachedTree);
+    } else {
+      this.handles.delete(key);
+    }
+  }
 
   public shouldAttach(route: ActivatedRouteSnapshot): boolean {
-    return false;
+    const key = this.key(route);
+    return Boolean(key && this.handles.has(key));
   }
 
   public retrieve(route: ActivatedRouteSnapshot): DetachedRouteHandle | null {
-    return null;
+    const key = this.key(route);
+    return (key && this.handles.get(key)) || null;
+  }
+
+  private key(route: ActivatedRouteSnapshot): string | null {
+    return route.routeConfig?.data?.['reuse'] ? route.pathFromRoot.map((r) => r.url.join('/')).join('/') : null;
   }
 
   public shouldReuseRoute(future: ActivatedRouteSnapshot, curr: ActivatedRouteSnapshot): boolean {

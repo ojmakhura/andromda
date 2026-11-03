@@ -5,10 +5,14 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 #if($applicationType.equals("war"))
 import org.springframework.boot.web.servlet.support.SpringBootServletInitializer;
 #end
+#if (!$transactionPersistenceType.equals("none"))
 import org.springframework.context.annotation.Import;
+#end
 
 @SpringBootApplication
+#if (!$transactionPersistenceType.equals("none"))
 @Import(SharedAutoConfiguration.class)
+#end
 public class ${stringUtils.capitalize($applicationId)}WebApplication#if($applicationType.equals("war")) extends SpringBootServletInitializer#end {
     public static void main(String[] args) {
         SpringApplication.run(${stringUtils.capitalize($applicationId)}WebApplication.class, args);

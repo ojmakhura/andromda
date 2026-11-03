@@ -1,10 +1,10 @@
 @if (isLoading()) {
-<div class="loader-overlay" [class.has-backdrop]="overlay" [class.fullscreen]="fullScreen">
-  <div class="loader-card" [attr.data-color]="color">
+<div class="loader-overlay" [class.has-backdrop]="overlay()" [class.fullscreen]="fullScreen()">
+  <div class="loader-card" [attr.data-color]="color()">
 
     <!-- Spinner Type -->
     @if (type() === 'spinner') {
-      <mat-spinner [diameter]="diameter" [color]="spinnerColor"></mat-spinner>
+      <mat-spinner [diameter]="diameter()" [color]="spinnerColor()"></mat-spinner>
     }
 
     <!-- Dots Type -->

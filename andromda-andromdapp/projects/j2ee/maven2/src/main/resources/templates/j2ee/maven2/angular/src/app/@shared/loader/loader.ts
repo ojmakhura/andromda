@@ -1,39 +1,39 @@
 import { CommonModule } from '@angular/common';
-import { Component, Input, ChangeDetectionStrategy, inject, computed } from '@angular/core';
+import { Component, ChangeDetectionStrategy, computed, input } from '@angular/core';
 import { MatCardModule } from '@angular/material/card';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
-import { LoaderState } from './loader-state';
+import { LoaderColor, LoaderSize, LoaderType } from '@app/store/loader-state';
 
+/**
+ * Loading indicator, e.g. <app-loader [isLoading]="loading()" [size]="'medium'" [message]="loaderMessage()">.
+ * Bind the inputs to LoaderStateStore signals for a single application wide loader.
+ */
 @Component({
   selector: 'app-loader',
   templateUrl: './loader.html',
   styleUrls: ['./loader.scss'],
   imports: [CommonModule, MatProgressSpinnerModule, MatCardModule],
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   standalone: true,
 })
 export class Loader {
 
-  loaderState = inject(LoaderState);
+  isLoading = input<boolean>(false);
+  type = input<LoaderType>('spinner');
+  size = input<LoaderSize>('medium');
+  color = input<LoaderColor>('primary');
+  message = input<string | undefined>(undefined);
+  overlay = input<boolean>(true);
+  fullScreen = input<boolean>(true);
 
-  isLoading = computed(() => this.loaderState.isLoading());
-  type = computed(() => this.loaderState.type());
-  size = computed(() => this.loaderState.size());
-  color = computed(() => this.loaderState.color());
-  message = computed(() => this.loaderState.message());
-  overlay = computed(() => this.loaderState.overlay());
-  fullScreen = computed(() => this.loaderState.fullScreen());
-
-  get diameter(): number {
+  diameter = computed(() => {
     switch (this.size()) {
       case 'small': return 32;
       case 'medium': return 48;
-      case 'large': return 64;
       default: return 64;
     }
-  }
+  });
 
-  get spinnerColor(): 'primary' | 'accent' | 'warn' {
-    return this.color() === 'white' ? 'primary' : this.color() as 'primary' | 'accent' | 'warn';
-  }
+  spinnerColor = computed<'primary' | 'accent' | 'warn'>(() =>
+    this.color() === 'white' ? 'primary' : this.color() as 'primary' | 'accent' | 'warn');
 }

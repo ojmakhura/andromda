@@ -56,7 +56,7 @@ This will compile your project and store the build artifacts in the `dist/` dire
 
 ## Running unit tests
 
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+To execute unit tests with the [Vitest](https://vitest.dev) test runner, use the following command:
 
 ```bash
 ng test
@@ -78,17 +78,17 @@ Angular CLI does not come with an end-to-end testing framework by default. You c
 
 ```
 src/
-├── app/
-│   ├── @core/         # Core services and utilities
-│   ├── @shared/       # Shared components and modules
-│   ├── controllers/   # Controllers
-│   ├── models/        # Data models
-│   ├── services/      # Application services
-│   ├── shell/         # Shell layout component
-│   ├── store/         # State management
-│   └── views/         # View components
-├── environments/      # Environment configurations
-└── public/           # Static assets
+|-- app/
+|   |-- @core/         # Core services and utilities
+|   |-- @shared/       # Shared components and modules
+|   |-- controllers/   # Controllers
+|   |-- models/        # Data models
+|   |-- services/      # Application services
+|   |-- shell/         # Shell layout component
+|   |-- store/         # State management
+|   `-- views/         # View components
+|-- environments/      # Environment configurations
+`-- public/           # Static assets
 ```
 
 ### Key Features
@@ -112,7 +112,7 @@ src/
 
 The application uses a proxy configuration for API calls during development:
 
-- Development: `/api` → `http://localhost:3000`
+- Development: `/api` -> `http://localhost:8085` (see proxy.conf.json)
 - Production: Direct calls to production API URL
 
 ## Contributing
