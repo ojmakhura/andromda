@@ -11,7 +11,7 @@
     <repository name="emf-uml22">
       <models>
         <model type="emf-uml22">
-          <uri>file:${project.basedir}/src/test/uml2/AngularCartridgeTestModel.uml</uri>
+          <uri>file:${project.basedir}/src/test/uml2/AngularJSCartridgeTestModel.uml</uri>
           <moduleSearchLocations>
             <location patterns="*.uml,*.epx,*.emx">${project.basedir}/src/uml2</location>
           </moduleSearchLocations>
