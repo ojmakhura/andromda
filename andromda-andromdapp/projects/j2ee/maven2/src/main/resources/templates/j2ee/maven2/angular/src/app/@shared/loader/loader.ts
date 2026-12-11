@@ -24,16 +24,16 @@ export class Loader {
   overlay = computed(() => this.loaderState.overlay());
   fullScreen = computed(() => this.loaderState.fullScreen());
 
-  get diameter(): number {
+  diameter = computed((): number => {
     switch (this.size()) {
       case 'small': return 32;
       case 'medium': return 48;
       case 'large': return 64;
       default: return 64;
     }
-  }
+  });
 
-  get spinnerColor(): 'primary' | 'accent' | 'warn' {
+  spinnerColor = computed((): 'primary' | 'accent' | 'warn' => {
     return this.color() === 'white' ? 'primary' : this.color() as 'primary' | 'accent' | 'warn';
-  }
+  });
 }
