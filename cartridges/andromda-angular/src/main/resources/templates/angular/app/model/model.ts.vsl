@@ -12,6 +12,8 @@
 #set ($className = "$class.name")
 #end
 #set ($attributes = [])
+## Search criteria never take default values: an unset filter must mean "no filter", not "false".
+#set ($criteria = $className.endsWith("Criteria"))
 #if($class.generalization)
 import {$class.generalization.name} from '@$class.generalization.filePath';
 #end
@@ -40,7 +42,7 @@ export class $umlUtils.getClassDeclaration($class, $className, $enableTemplating
 #if($attribute.many)
 #set ($default = "new Array()")
 #end 
-    $attribute.name: $attribute.getterSetterTypeName | any#if (!$attribute.many && $attribute.defaultValuePresent) = ${attribute.defaultValue}#end;
+    $attribute.name: $attribute.getterSetterTypeName | any#if (!$criteria && !$attribute.many && $attribute.defaultValuePresent) = ${attribute.defaultValue}#end;
 #end
 #end
 #end
@@ -54,7 +56,7 @@ export class $umlUtils.getClassDeclaration($class, $className, $enableTemplating
 #if($attribute.many || $attribute.type.listType|| $attribute.type.collectionType|| $attribute.type.arrayType|| $attribute.type.setType)
 #set($defaultValue = "[]")
 #else
-#if (!$attribute.many && $attribute.defaultValuePresent) 
+#if (!$criteria && !$attribute.many && $attribute.defaultValuePresent)
 #set($defaultValue = ${attribute.defaultValue})
 #else
 #set($defaultValue = "null")
