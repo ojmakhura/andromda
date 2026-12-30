@@ -1,10 +1,16 @@
-<h2 mat-dialog-title>{{data.title}}</h2>
+<h2 mat-dialog-title>{{ data.title }}</h2>
 <mat-dialog-content>
-    <form>
-         <ng-container id="dialogChild" #dialogChild *ngComponentOutlet="data.component; inputs: data.inputs;"></ng-container>
-    </form>
+  <mat-card class="form-section">
+    <mat-card-content>
+      <form>
+        <ng-container id="dialogChild" #dialogChild
+          *ngComponentOutlet="data.component; inputs: data.inputs"></ng-container>
+      </form>
+    </mat-card-content>
+  </mat-card>
 </mat-dialog-content>
 <mat-dialog-actions>
+<<<<<<< HEAD:andromda-andromdapp/projects/j2ee/maven2/src/main/resources/templates/j2ee/maven2/angular/src/app/components/dialog/dialog.html
     <button mat-button (click)="close()">Close</button>
     @for(action of data?.actions; track action.id) {
     @if(dialogChild) {
@@ -13,4 +19,12 @@
     <button mat-button (click)="doDialogAction(action.id)"  translate>{{action.label}}</button>
     }
     }
+=======
+  <button mat-button (click)="close()">Close</button>
+  @for (action of data?.actions; track action.id) {
+  <button mat-button (click)="doDialogAction(action.id)" [disabled]="!formValid()" translate>
+    {{ action.label }}
+  </button>
+  }
+>>>>>>> d18018ec3a7cc6176c185791b12725565c1de054:andromda-andromdapp/projects/j2ee/maven2/src/main/resources/templates/j2ee/maven2/angular/src/app/components/dialog/dialog.component.html
 </mat-dialog-actions>

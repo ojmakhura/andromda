@@ -20,7 +20,11 @@ package $service.packageName;
 /**
 $service.getDocumentation(" * ")
  */
+<<<<<<< HEAD
 public interface $service.name
+=======
+public interface $service.name 
+>>>>>>> d18018ec3a7cc6176c185791b12725565c1de054
 #if ($service.generalization)
     extends $service.generalization.fullyQualifiedName
 #if (!$service.interfaceAbstractions.empty)
