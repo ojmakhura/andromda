@@ -25,10 +25,6 @@ import {
     signal,
     Signal,
     linkedSignal,
-<<<<<<< HEAD
-=======
-    WritableSignal,
->>>>>>> d18018ec3a7cc6176c185791b12725565c1de054
 #if($view.popup)
     Inject,
 #end
@@ -124,11 +120,7 @@ import { DialogComponent } from '@components/dialog/dialog';
 import { ${view.componentImplementationName} } from '@${view.implementationFilePath}';
 #end
 import { ToastrService } from 'ngx-toastr';
-<<<<<<< HEAD
 import { Page } from '@app/models/page.model';
-=======
-import { Page } from '@app/model/page.model';
->>>>>>> d18018ec3a7cc6176c185791b12725565c1de054
 
 #if ($view.nonTableVariablesPresent)
 export class $stringUtils.capitalize(${view.varsFormName}) {
@@ -272,11 +264,11 @@ export abstract class $view.componentName implements OnInit, AfterViewInit, OnDe
 #end
 #end
     loaderMessage: Signal<string> = signal('');
-    messages: Signal<string[]> = signal([]);
+    messages: Signal<any> = signal({});
     success: Signal<boolean> = signal(false);
     loading: Signal<boolean> = signal(false);
     error: Signal<boolean> = signal(false);
-    selected: Signal<any> = signal(null);
+    selected: any = null;
 #foreach ($action in $view.actions)
 #if($action.displayCondition)
     $angularUtils.getDisplayConditionDeclaration($action.displayCondition);
@@ -511,52 +503,7 @@ export abstract class $view.componentName implements OnInit, AfterViewInit, OnDe
 
 #end
 #end
-<<<<<<< HEAD
     
-=======
-#if ($view.nonTableVariablesPresent)
-    get ${view.varsFormName}Control(): FormGroup {
-        return this.getGroupControl('${view.varsFormName}');
-    }
-
-#foreach ($variable in $view.variables)
-#if(!$variable.table && !$variable.inputButton && !$variable.component)
-#renderAttributeFormCreation($variable "" "           ")
-#renderAttributeMethods($variable "" ${view.formName} true "    ")
-#end
-#end
-#end
-    getItemControl(name: string): FormControl {
-        return this.${view.formName}.get(name) as FormControl;
-    }
-
-    getGroupControl(name: string): FormGroup {
-        return this.${view.formName}.get(name) as FormGroup;
-    }
-
-    getArrayControl(name: string): FormArray {
-        return this.${view.formName}.get(name) as FormArray;
-    }
-
-    set$stringUtils.capitalize(${view.formName})Value(form: any) {
-#foreach($variable in $view.variables)
-#if(!$variable.table && !$variable.inputTable && !$variable.inputButton && !$variable.component)
-        if(form.$variable.name) {
-#if($angularUtils.isTable($variable))
-            this.${view.formName}.setControl('$variable.name', this.set$stringUtils.capitalize($variable.name)(form.$variable.name));
-#elseif($variable.complex)
-#if($variable.component)
-            this.${view.formName}.setControl('$variable.name', this.create$stringUtils.capitalize($variable.name)Form(form.$variable.name));
-#end
-#else
-            this.${view.formName}?.get('$variable.name')?.setValue(form.$variable.name);
-#end
-        }
-#end
-#end
-    }
-
->>>>>>> d18018ec3a7cc6176c185791b12725565c1de054
 #set($fieldSet = $angularUtils.getFacadeSet($fields))
 
 #if($view.popup)

@@ -6,11 +6,9 @@ export type AppState<T, L> = {
     dataList: L[];
     dataPage: Page<L>;
     searchCriteria: SearchObject<T>;
-    status: number;
+    error: any;
     loading: boolean;
     success: boolean;
     messages: string[];
     loaderMessage: string;
-    details: string;
-    error: boolean;
 };

@@ -24,18 +24,10 @@ const initialState: ${service.name}State = {
   dataList: [],
   dataPage: new Page<any>(),
   searchCriteria: new SearchObject<any>(),
-<<<<<<< HEAD
-=======
-  status: 0,
->>>>>>> d18018ec3a7cc6176c185791b12725565c1de054
   loading: false,
   success: false,
   messages: [],
   loaderMessage: '',
-<<<<<<< HEAD
-=======
-  details: '',
->>>>>>> d18018ec3a7cc6176c185791b12725565c1de054
   error: false
 };
 
@@ -63,7 +55,6 @@ export const ${service.name}Store = signalStore(
                   store, 
                   {
 #if($operation.returnParameter.many || $operation.returnType.listType || $operation.returnType.collectionType) 
-<<<<<<< HEAD
                     dataList: response, 
 #elseif($operation.returnTypeName.contains("Page<"))
                     dataPage: response,
@@ -73,18 +64,6 @@ export const ${service.name}Store = signalStore(
                     loading: false, 
                     success: true, 
                     messages: ['Success!!'],
-=======
-                    dataList: response?.data, 
-#elseif($operation.returnTypeName.contains("Page<"))
-                    dataPage: response?.data,
-#else
-                    data: response?.data,
-#end
-                    loading: false, 
-                    status: (response?.status) ,
-                    success: true, 
-                    messages: [response.message || 'Success!!'],
->>>>>>> d18018ec3a7cc6176c185791b12725565c1de054
                     error: false,
                   }
                 );
@@ -96,11 +75,7 @@ export const ${service.name}Store = signalStore(
                     loading: false, 
                     success: false,
                     error: true,
-<<<<<<< HEAD
                     messages: [error.error?.message ? error.error.message : (error.message || 'An error occurred')], 
-=======
-                    messages: [error.message || 'An error occurred'], 
->>>>>>> d18018ec3a7cc6176c185791b12725565c1de054
                   }
                 );
               },

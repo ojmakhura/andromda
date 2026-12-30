@@ -198,11 +198,7 @@ ${ident}    <legend class="col-form-label col-sm-2 pt-0" translate>$parameter.me
 ${ident}    <div class="mb-3">
 #elseif($parameter.inputCheckbox || $parameter.type.booleanType)
 ${ident}    <section>
-<<<<<<< HEAD
 ${ident}        <mat-checkbox id="$propertyId" [formField]="${signalFormName}.${parameter.name}" #if($parameter.readOnly || $ownerParameter.readOnly) (click)="$event.preventDefault()"#end#if($parameter.minLength) minlength="$parameter.minLength"#end#if($parameter.minLength) maxlength="$parameter.maxLength"#end#if($parameter.min) min="$parameter.min"#end#if($parameter.max) max="$parameter.max"#end>
-=======
-${ident}        <mat-checkbox id="$propertyId" formControlName="${parameter.name}"#if($parameter.required) required#end #if($parameter.readOnly || $ownerParameter.readOnly) (click)="$event.preventDefault()"#end#if($parameter.minLength) minlength="$parameter.minLength"#end#if($parameter.minLength) maxlength="$parameter.maxLength"#end#if($parameter.min) min="$parameter.min"#end#if($parameter.max) max="$parameter.max"#end>
->>>>>>> d18018ec3a7cc6176c185791b12725565c1de054
 ${ident}            <span translate>$parameter.messageKey</span>
 ${ident}        </mat-checkbox>
 ${ident}    </section>
@@ -244,16 +240,10 @@ ${ident}<fieldset class="mb-3" [formField]="${signalFormName}.${parameter.name}"
 ${ident}    <legend id="${propertyId}_label" class="col-sm-2 #if ($parameter.inputMultibox || $parameter.type.booleanType)form-check-label#{else}col-form-label#end" for="${propertyId}"><span translate>$parameter.messageKey</span>#if($parameter.required)*#end</legend>
 #end
 #if ($parameter.type.dateType || $parameter.inputDate)
-<<<<<<< HEAD
 ${ident}    <input matInput [matDatepicker]="${propertyId}Picker" id="$propertyId" [formField]="${signalFormName}.${parameter.name}" #if($parameter.minLength) minlength="$parameter.minLength"#end#if($parameter.minLength) maxlength="$parameter.maxLength"#end#if($parameter.minLenmingth) min="$parameter.min"#end#if($parameter.max) max="$parameter.max"#end/>
 ${ident}    <mat-hint>DD/MM/YYYY</mat-hint>
 ${ident}    <mat-datepicker-toggle matIconSuffix [for]="${propertyId}Picker"></mat-datepicker-toggle>
 ${ident}    <mat-datepicker #${propertyId}Picker></mat-datepicker>
-=======
-${ident}    <input matInput [matDatepicker]="${parameter.name}Picker" id="$propertyId" formControlName="${parameter.name}" #if($parameter.required) required#end #if($parameter.readOnly || $ownerParameter.readOnly) [readonly]="true" #{end}navigator="true" showOn="button"#if($parameter.minLength) minlength="$parameter.minLength"#end#if($parameter.minLength) maxlength="$parameter.maxLength"#end#if($parameter.minLenmingth) min="$parameter.min"#end#if($parameter.max) max="$parameter.max"#end/>
-${ident}    <mat-datepicker-toggle matIconSuffix [for]="${parameter.name}Picker"></mat-datepicker-toggle>
-${ident}    <mat-datepicker #${parameter.name}Picker></mat-datepicker>
->>>>>>> d18018ec3a7cc6176c185791b12725565c1de054
 #elseif ($parameter.inputSelect || $parameter.type.enumeration)
 #set ($multiSelect = $parameter.many || $parameter.type.collectionType || $parameter.type.arrayType)
 ${ident}    <mat-select#if ($multiSelect) multiple size="5"#end id="$propertyId"#if($isComplex && !$parameter.type.enumeration) [compareWith]="${propertyId}Compare"#end [formField]="${signalFormName}.${parameter.name}"#if($parameter.minLength) minlength="$parameter.minLength"#end#if($parameter.minLength) maxlength="$parameter.maxLength"#end#if($parameter.min) min="$parameter.min"#end#if($parameter.max) max="$parameter.max"#end>
@@ -287,16 +277,10 @@ ${ident}                {{ item.$da.name }}
 ${ident}                {{ item }}
 #end
 ${ident}        </mat-option>
-<<<<<<< HEAD
-=======
-${ident}        @for(item of ${propertyId}FilteredList(); track item) {
-${ident}        <mat-option [value]="item">{{ item[${propertyId}Displays[0]] }}</mat-option>
->>>>>>> d18018ec3a7cc6176c185791b12725565c1de054
 ${ident}        }
 #end
 ${ident}    </mat-select>
 #elseif ($parameter.inputTextarea)
-<<<<<<< HEAD
 ${ident}	<textarea matInput id="$propertyId" [formField]="${signalFormName}.${parameter.name}"#if($parameter.minLength) minlength="$parameter.minLength"#end#if($parameter.minLength) maxlength="$parameter.maxLength"#end#if($parameter.min) min="$parameter.min"#end#if($parameter.max) max="$parameter.max"#end></textarea>
 ## #elseif ($parameter.inputMultibox)
 ## ${ident}    <mat-chip-grid #${propertyId}ChipGrid>
@@ -318,29 +302,6 @@ ${ident}	<textarea matInput id="$propertyId" [formField]="${signalFormName}.${pa
 ## ${ident}            <mat-option [value]="item">{{item}}</mat-option>
 ## ${ident}         }
 ## ${ident}    </mat-autocomplete>
-=======
-${ident}	<textarea matInput id="$propertyId" formControlName="${parameter.name}" #if($parameter.required) required#end#if($parameter.readOnly || $ownerParameter.readOnly) [readonly]="true"#end#if($parameter.minLength) minlength="$parameter.minLength"#end#if($parameter.minLength) maxlength="$parameter.maxLength"#end#if($parameter.min) min="$parameter.min"#end#if($parameter.max) max="$parameter.max"#end></textarea>
-#elseif ($parameter.inputMultibox)
-${ident}    <mat-chip-grid #${propertyId}ChipGrid>
-${ident}        @for (selectItem of ${formName}.${propertyId}; track selectItem; let i = $index) {
-${ident}            <mat-chip-row (removed)="${propertyId}Remove(i, selectItem)">
-${ident}              {{ selectItem }}
-${ident}              <button matChipRemove [attr.aria-label]="'remove ' + selectItem">
-${ident}                <mat-icon fontIcon="cancel" aria-hidden="false" aria-label="Cancel"></mat-icon>
-${ident}              </button>
-${ident}            </mat-chip-row>
-${ident}        }
-${ident}    </mat-chip-grid>
-${ident}    <input placeholder="Select ..." #${propertyId}Input [formControl]="${propertyId}ChipControl"
-${ident}          [matChipInputFor]="${propertyId}ChipGrid" [matAutocomplete]="auto"
-${ident}          [matChipInputSeparatorKeyCodes]="separatorKeysCodes"
-${ident}          (matChipInputTokenEnd)="${propertyId}Add($event)"/>
-${ident}    <mat-autocomplete #auto="matAutocomplete" (optionSelected)="${propertyId}Selected($event)">
-${ident}         @for (item of ${propertyId}FilteredList(); track item) {
-${ident}            <mat-option [value]="item">{{item}}</mat-option>
-${ident}         }
-${ident}    </mat-autocomplete>
->>>>>>> d18018ec3a7cc6176c185791b12725565c1de054
 #elseif($parameter.inputTable || $parameter.table  && !($angularUtils.isComplex($parameter) && !$parameter.type.enumeration && !$parameter.many))
 ${ident}	<div> 
 ${ident}        <button type="button" mat-button (click)="${propertyId}AddDialog()" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#${propertyId}Modal">

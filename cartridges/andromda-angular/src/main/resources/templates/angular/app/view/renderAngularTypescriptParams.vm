@@ -70,13 +70,8 @@ $ident@ViewChild('${propertyId}') ${propertyId}!: ${parameter.type.implementatio
     filter$stringUtils.capitalize(${propertyId})() {}
 
     ${propertyId}BackingList: ${parameter.getterSetterTypeName}#if(!$parameter.many)[]#end = [];
-<<<<<<< HEAD
     ${propertyId}FilteredList = linkedSignal<${parameter.getterSetterTypeName}#if(!$parameter.many)[]#end>(() => []);
     ## ${propertyId}ChipControl: FormControl = new FormControl([]);
-=======
-    ${propertyId}FilteredList: WritableSignal<${parameter.getterSetterTypeName}#if(!$parameter.many)[]#end | any[]> = linkedSignal(() => []);
-    ${propertyId}ChipControl: FormControl = new FormControl([]);
->>>>>>> d18018ec3a7cc6176c185791b12725565c1de054
 
     ${propertyId}Displays: string[] = [
 #if($parameter.type.attributes.size() > 0)
@@ -122,15 +117,9 @@ $ident@ViewChild('${propertyId}') ${propertyId}!: ${parameter.type.implementatio
     }
 ## Table
 #elseif($parameter.inputTable || $parameter.table)
-<<<<<<< HEAD
     @ViewChild('${propertyId}Table') ${propertyId}Table!: TableComponent<$angularUtils.getDatatype($parameter.getterSetterTypeName)>;
     ${propertyId}TableSignal: Signal<$parameter.angularTypeName | Page<any> | undefined> = signal(undefined);
     ${propertyId}TablePaged: boolean = #if($parameter.pageableTable)$parameter.pageableTable#{else}false#{end};
-=======
-    @ViewChild('${propertyId}Table') ${propertyId}Table?: TableComponent<$angularUtils.getDatatype($parameter.type.name)>;
-    ${propertyId}TableSignal: Signal<any | $angularUtils.getDatatype($parameter.type.name) | Page<$angularUtils.getDatatype($parameter.type.name)>> = signal(null);
-    ${propertyId}TablePaged: WritableSignal<boolean> = linkedSignal(() => true);
->>>>>>> d18018ec3a7cc6176c185791b12725565c1de054
     
 #set ($tableColumnActions = [])
     ${propertyId}TableColumns: ColumnModel[] = [
@@ -299,7 +288,6 @@ $ident@ViewChild('${propertyId}') ${propertyId}!: ${parameter.type.implementatio
     );
     this.${propertyId}DataSource = new MatTreeNestedDataSource<DynamicTreeNode>();
 
-<<<<<<< HEAD
 ## #elseif($parameter.inputMultibox && !$parameter.component)
 ##
 ##         this.${propertyId}ChipControl.valueChanges.pipe(
@@ -310,18 +298,6 @@ $ident@ViewChild('${propertyId}') ${propertyId}!: ${parameter.type.implementatio
 ##                 this.${propertyId}FilteredList.set(data);
 ##             }
 ##         });
-=======
-#elseif($parameter.inputMultibox && !$parameter.component)
-
-        this.${propertyId}ChipControl.valueChanges.pipe(
-            startWith(null),
-            map((value: string | null) => (value ? this._${propertyId}Filter(value) : this.${propertyId}BackingList.slice())),
-        ).subscribe({
-            next: (value) => {
-                this.${propertyId}FilteredList.set(value);
-            }
-        });
->>>>>>> d18018ec3a7cc6176c185791b12725565c1de054
 #elseif(!$angularUtils.isSimpleType($parameter.type) && !$parameter.component && $renderComplex)
 #if($parameter.generalization)
 #foreach($attribute in $parameter.generalization.attributes)
@@ -563,14 +539,8 @@ $ident@ViewChild('${propertyId}') ${propertyId}!: ${parameter.type.implementatio
     return ``;
   }
 #elseif(!$parameter.component)
-<<<<<<< HEAD
 #if($parameter.table || $parameter.inputTable || $parameter.many || $parameter.type.collectionType)
-=======
-#if($angularUtils.isTable($parameter))
->>>>>>> d18018ec3a7cc6176c185791b12725565c1de054
 #set ($controlType = "FormControl")
-#elseif($parameter.many || $parameter.type.collectionType)
-#set ($controlType = "FormArray")
 #elseif($angularUtils.isComplex($parameter) && !$parameter.component && !$parameter.inputSelect)
 #set ($controlType = "FormGroup")
 #else
@@ -583,19 +553,7 @@ $ident@ViewChild('${propertyId}') ${propertyId}!: ${parameter.type.implementatio
     ${propertyId}Remove(i: number, selected: ${parameter.type.name}) {
     }
 
-<<<<<<< HEAD
     ${propertyId}Add() {
-=======
-    ${propertyId}Remove(i: number, selected: any){
-        this.${formName}.${propertyId}?.splice(i, 1);
-        this.${propertyId}BackingList.push(selected);
-        this.set${stringUtils.capitalize(${propertyId})}Control();
-    }
-
-    ${propertyId}Add(event: MatChipInputEvent){
-        event.chipInput!.clear();
-        this.${propertyId}FilteredList.set(this.${propertyId}BackingList);
->>>>>>> d18018ec3a7cc6176c185791b12725565c1de054
     }
     
     ${propertyId}Selected(event: MatAutocompleteSelectedEvent): void {
@@ -607,11 +565,7 @@ $ident@ViewChild('${propertyId}') ${propertyId}!: ${parameter.type.implementatio
 
         // remove the selected ro${propertyId}le from the list
         // this.${propertyId}BackingList = this.${propertyId}BackingList.filter((${propertyId}: any) => ${propertyId}.value !== item.value);
-<<<<<<< HEAD
     //    this.${propertyId}FilteredList$ = of(this.${propertyId}BackingList);
-=======
-        this.${propertyId}FilteredList.set(this.${propertyId}BackingList);
->>>>>>> d18018ec3a7cc6176c185791b12725565c1de054
     }
 
     private _${propertyId}Filter(value: string): $parameter.getterSetterTypeName {
@@ -638,14 +592,8 @@ $ident@ViewChild('${propertyId}') ${propertyId}!: ${parameter.type.implementatio
 #end
 #if($angularUtils.isComplex($parameter) && !$parameter.component && $renderAttributes && !$parameter.inputSelect && !$parameter.table && !$parameter.inputTable)
 #foreach($attr in $parameter.type.attributes)
-<<<<<<< HEAD
 #if($attr.table || $attr.inputTable || $attr.many || $attr.type.collectionType)
-=======
-#if($angularUtils.isTable($attr) )
->>>>>>> d18018ec3a7cc6176c185791b12725565c1de054
 #set ($attrControlType = "FormControl")
-#elseif($attr.many || $attr.type.collectionType)
-#set ($attrControlType = "FormArray")
 #elseif($angularUtils.isComplex($attr) && !$attr.component)
 #set ($attrControlType = "FormGroup")
 #else
@@ -673,13 +621,8 @@ $ident@ViewChild('${propertyId}') ${propertyId}!: ${parameter.type.implementatio
     }
 
     ${attrPropertyId}Add(event: MatChipInputEvent){
-<<<<<<< HEAD
     //    event.chipInput!.clear();
     //    this.${attrPropertyId}FilteredList$ = of(this.${attrPropertyId}BackingList);
-=======
-        event.chipInput!.clear();
-        this.${attrPropertyId}FilteredList.set(this.${attrPropertyId}BackingList);
->>>>>>> d18018ec3a7cc6176c185791b12725565c1de054
     }
     
     ${attrPropertyId}Selected(event: MatAutocompleteSelectedEvent): void {
@@ -691,13 +634,8 @@ $ident@ViewChild('${propertyId}') ${propertyId}!: ${parameter.type.implementatio
     //    this.${attrPropertyId}ChipControl.setValue(null);
 
         // remove the selected ro${attrPropertyId}le from the list
-<<<<<<< HEAD
     //    this.${attrPropertyId}BackingList = this.${attrPropertyId}BackingList.filter((${attrPropertyId}: any) => ${attrPropertyId}.value !== item.value);
     //    this.${attrPropertyId}FilteredList$ = of(this.${attrPropertyId}BackingList);
-=======
-        this.${attrPropertyId}BackingList = this.${attrPropertyId}BackingList.filter((${attrPropertyId}: any) => ${attrPropertyId}.value !== item.value);
-        this.${attrPropertyId}FilteredList.set(this.${attrPropertyId}BackingList);
->>>>>>> d18018ec3a7cc6176c185791b12725565c1de054
     }
 
     private _${attrPropertyId}Filter(value: string): ${attr.getterSetterTypeName} {
@@ -935,7 +873,7 @@ $ident@ViewChild('${propertyId}') ${propertyId}!: ${parameter.type.implementatio
 #end
 #end
 
-#if(!$parameter.inputButton && $isComplex && !$parameter.type.enumeration && !$parameter.inputTable && !$parameter.table)
+#if(!$parameter.inputButton && $isComplex && !$parameter.type.enumeration)
 #if($parameter.type)
 #set ($typeName = "$parameter.type.name")
 #else

@@ -42,7 +42,6 @@ export const $stringUtils.uncapitalize(${useCase.componentName})Routes: Routes =
 #end
 #end
       ],
-<<<<<<< HEAD
   },
 #foreach($view in $useCase.views)
 #set( $notFirstView = $view != $useCase.initialView )
@@ -50,22 +49,9 @@ export const $stringUtils.uncapitalize(${useCase.componentName})Routes: Routes =
   {
       path: '${useCase.routerPath}/${view.routerPath}', 
       component: ${view.componentImplementationName}, 
-=======
-      children: [
-        {
-            path: '',
-            pathMatch: 'full',
-            redirectTo: '${useCase.initialView.routerPath}'
-        },
-#foreach($view in $useCase.views)
-        { 
-          path: '${view.routerPath}', 
-          component: ${view.componentImplementationName}, 
->>>>>>> d18018ec3a7cc6176c185791b12725565c1de054
 #if($secure)
-          canActivate: [AuthenticationGuard],
+      canActivate: [AuthenticationGuard],
 #end
-<<<<<<< HEAD
     data: { title: '${stringUtils.toPhrase(${view.name})}' },
     providers: [ 
         UseCaseScope,
@@ -80,18 +66,5 @@ export const $stringUtils.uncapitalize(${useCase.componentName})Routes: Routes =
   },
 #end
 #end
-=======
-          data: { title: '${stringUtils.toPhrase(${view.name})}' },
-          providers: [ 
-#foreach($controller in $view.targetControllers)
-            $controller.variableName: ${controller.implementationName};
-#end   
-          ] 
-        },
-#end
-      ]
-  },
-
->>>>>>> d18018ec3a7cc6176c185791b12725565c1de054
 ];
 
