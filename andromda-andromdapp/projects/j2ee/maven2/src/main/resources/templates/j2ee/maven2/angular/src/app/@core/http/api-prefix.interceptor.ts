@@ -1,17 +1,19 @@
+import { inject } from '@angular/core';
 import { HttpInterceptorFn } from '@angular/common/http';
 
 import { environment } from '@env/environment';
+import { AppEnvStore } from '@app/store/app-env.state';
 
 export const apiPrefixInterceptor: HttpInterceptorFn = (req, next) => {
 
-  // Skip translation files and other public assets
-  if (req.url.includes('/i18n/') || /^(http|https):/i.test(req.url)) {
+  // Only REST calls ('/path') get the API prefix. Absolute URLs and relative
+  // assets such as 'i18n/en.json' or 'env.json' are passed through untouched.
+  if (!req.url.startsWith('/') || req.url.startsWith('//')) {
     return next(req);
   }
 
-  // Add API prefix to relative URLs
-  req = req.clone({ url: environment.apiUrl + req.url }); 
+  // The runtime env.json wins over the compile time environment
+  const apiUrl = inject(AppEnvStore).env().apiUrl || environment.apiUrl;
 
-  // Pass the cloned request with the updated header to the next handler
-  return next(req);
+  return next(req.clone({ url: apiUrl + req.url }));
 };

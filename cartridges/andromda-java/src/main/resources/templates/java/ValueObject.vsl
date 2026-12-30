@@ -1,4 +1,6 @@
 #if ($umlUtils.shouldOutput($class))
+## Search criteria never take default values: an unset filter must mean "no filter", not "false".
+#set ($criteria = $class.name.endsWith("Criteria"))
 // license-header java merge-point
 //
 /**
@@ -144,7 +146,7 @@ public#if($class.leaf) final#end#if($class.abstract) abstract#end class $umlUtil
     /**
 $parameter.getDocumentation("     * ")
      */
-    protected $returnType $parameter.name#if (!$parameter.many && $parameter.defaultValuePresent) = ${parameter.defaultValue}#end;
+    protected $returnType $parameter.name#if (!$criteria && !$parameter.many && $parameter.defaultValuePresent) = ${parameter.defaultValue}#end;
 
 #if(!$useLombok)
     /**
@@ -241,7 +243,7 @@ $attribute.getDocumentation("     * ")
     @Nullable
 #end
 #end
-    protected $returnType $attribute.name#if (!$attribute.many && $attribute.defaultValuePresent) = ${attribute.defaultValue}#if($attribute.type.longType)L#end#end;
+    protected $returnType $attribute.name#if (!$criteria && !$attribute.many && $attribute.defaultValuePresent) = ${attribute.defaultValue}#if($attribute.type.longType)L#end#end;
 #if ($attribute.type.primitive)
     /**
      * boolean setter for primitive attribute, so we can tell if it's initialized

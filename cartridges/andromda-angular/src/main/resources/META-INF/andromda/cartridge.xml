@@ -71,6 +71,7 @@
 	<property reference="ngrx"/>
 	<property reference="useLombok"/>
     <property reference="enableTemplating"/>
+    <property reference="springRestService"/>
 
     <!-- cartridge-property merge-point -->
     <condition name="useLombok">$useLombok.equalsIgnoreCase("true")</condition>
@@ -157,7 +158,23 @@
             </modelElement>
         </modelElements>
     </template>
-        
+
+    <template
+        path="templates/angular/app/model/rest-api-response.model.ts.vsl"
+        outputPattern="model/rest-api-response.model.ts"
+        outlet="models"
+        overwrite="false"
+        outputCondition="springRestService">
+    </template>
+
+    <template
+        path="templates/angular/app/model/api-error-response.model.ts.vsl"
+        outputPattern="model/api-error-response.model.ts"
+        outlet="models"
+        overwrite="false"
+        outputCondition="springRestService">
+    </template>
+
     <template
         path="templates/angular/app/model/enumeration.vsl"
         outputPattern="${enumeration.filePath}.ts"
@@ -442,7 +459,7 @@
             </modelElement>
         </modelElements>
     </template>
-	
+
     <template
         path="templates/angular/app/view/component/component.ts.vsl"
         outputPattern="${component.filePath}.ts"

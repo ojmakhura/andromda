@@ -8,11 +8,6 @@ spring:
     threads:
         virtual:
             enabled: true
-    thymeleaf:
-        cache: false
-    threads:
-        virtual:
-            enabled: true
     mvc:
         format:
             date: iso
@@ -21,6 +16,12 @@ spring:
         pathmatch:
             matching-strategy: ANT_PATH_MATCHER
 #if($secure)
+    security:
+        oauth2:
+            resourceserver:
+                jwt:
+                    # Change to the issuer of your identity provider (e.g. a Keycloak realm)
+                    issuer-uri: http://localhost:8080/realms/$applicationId
 app:
     security:
         permit: /public/**

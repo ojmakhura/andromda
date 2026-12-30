@@ -138,14 +138,24 @@ public class FrontEndParameterLogicImpl
      */
     @Override
     protected boolean handleIsTable() {
+
         boolean isTable = false;
         final ClassifierFacade type = this.getType();
         if (type != null) {
             isTable = isMany() || type.isCollectionType() || type.isArrayType();
             if (isTable) {
+<<<<<<< HEAD
                 final String tableTaggedValue = Objects
                         .toString(this.findTaggedValue(UMLProfile.TAGGEDVALUE_PRESENTATION_IS_TABLE), "");
                 isTable = StringUtils.isNotBlank(tableTaggedValue) ? Boolean.valueOf(tableTaggedValue.trim()) : false;
+=======
+                final String tableTaggedValue = ObjectUtils
+                        .toString(this.findTaggedValue(UMLProfile.TAGGEDVALUE_PRESENTATION_IS_TABLE));
+                isTable = StringUtils.isNotBlank(tableTaggedValue) ? Boolean.valueOf(tableTaggedValue.trim()) : false;
+                if (!isTable) {
+                    isTable = !this.getTableColumnNames().isEmpty();
+                }
+>>>>>>> d18018ec3a7cc6176c185791b12725565c1de054
             }
         }
         return isTable && this.getOperation() == null;

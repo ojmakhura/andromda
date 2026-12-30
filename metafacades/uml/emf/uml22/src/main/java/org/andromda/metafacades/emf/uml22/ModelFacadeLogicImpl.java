@@ -203,10 +203,11 @@ public class ModelFacadeLogicImpl
     protected Collection<FinalStateFacade> handleFindFinalStatesWithNameOrHyperlink(
         final UseCaseFacade useCase)
     {
-        final List<FinalState> fsCollection =
+        // copy before filtering, the meta objects list is shared by the cache
+        final List<FinalState> fsCollection = new ArrayList<FinalState>(
             (List<FinalState>) UmlUtilities.getAllMetaObjectsInstanceOf(
             FinalState.class,
-            UmlUtilities.getModels());
+            UmlUtilities.getModels()));
         CollectionUtils.filter(
             fsCollection,
             new Predicate()
@@ -289,10 +290,11 @@ public class ModelFacadeLogicImpl
     protected Collection<ActionStateFacade> handleGetAllActionStates()
     {
         // cf documentation, action states are mapped to uml2 normal state
-        final Collection allActionStates =
+        // copy before filtering, the meta objects list is shared by the cache
+        final Collection allActionStates = new ArrayList(
             UmlUtilities.getAllMetaObjectsInstanceOf(
                 State.class,
-                UmlUtilities.getModels());
+                UmlUtilities.getModels()));
         CollectionUtils.filter(
             allActionStates,
             new Predicate()

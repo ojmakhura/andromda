@@ -4,6 +4,7 @@
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
+<<<<<<< HEAD
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
@@ -13,6 +14,78 @@
     "format:check": "prettier --check \"src/**/*.{ts,html,scss,css,json}\"",
     "docs": "hads -o -p 4040",
     "docs:build": "hads -o -p 4040"
+=======
+    "serve:sw": "npm run build -s && npx http-server ./dist -p 4200",
+    "lint": "ng lint && stylelint \"src/**/*.scss\"",
+    "test": "npm run write:env -s && ng test",
+    "test:ci": "npm run write:env -s && npm run lint -s && ng run $applicationId:test:ci",
+    "e2e": "npm run write:env -s && ng e2e",
+    "cypress:open": "npm run write:env -s && ng run $applicationId:cypress-open",
+    "cypress:run": "npm run write:env -s && ng run $applicationId:cypress-run",
+    "translations:extract": "ngx-translate-extract --input ./src --output ./src/translations/template.json --format=json --clean --sort",
+    "docs": "hads ./docs -o",
+    "write:env": "ngx-scripts env npm_package_version",
+    "prettier": "prettier --write \"./src/**/*.{ts,js,html,scss}\"",
+    "prettier:check": "prettier --list-different \"./src/**/*.{ts,js,html,scss}\"",
+    "postinstall": "npm run prettier -s && husky install",
+    "generate": "ng generate"
+  },
+  "dependencies": {
+    "@angular/animations": "^20.3.2",
+    "@angular/cdk": "^20.2.4",
+    "@angular/common": "^20.3.2",
+    "@angular/compiler": "^20.3.2",
+    "@angular/core": "^20.3.2",
+    "@angular/forms": "^20.3.2",
+    "@angular/localize": "^20.3.2",
+    "@angular/material": "^20.2.4",
+    "@angular/platform-browser": "^20.3.2",
+    "@angular/platform-browser-dynamic": "^20.3.2",
+    "@angular/router": "^20.3.2",
+    "@angular/service-worker": "^20.3.2",
+    "@auth0/angular-jwt": "^5.2.0",
+    "@frxjs/ngx-timeline": "^20.0.8",
+    "@ngrx/operators": "^20.0.1",
+    "@ngrx/signals": "^20.0.1",
+    "@ngrx/store": "^20.0.1",
+    "@ngrx/store-devtools": "^20.0.1",
+    "@ngx-translate/core": "^16.0.4",
+    "bootstrap": "^5.3.3",
+    "bootstrap-icons": "^1.11.3",
+    "chart.js": "^4.4.8",
+    "dotenv": "^16.4.5",
+    "jquery": "^3.7.1",
+    "ngx-mat-select-search": "^8.0.0",
+    "ngx-spinner": "^19.0.0",
+    "ngx-toastr": "^19.1.0",
+    "rxjs": "~7.8.0",
+    "sweetalert2": "^11.16.0",
+    "tslib": "^2.3.0",
+    "zone.js": "~0.15.0"
+  },
+  "devDependencies": {
+    "@angular-devkit/build-angular": "^20.3.2",
+    "@angular/build": "^20.3.2",
+    "@angular/cli": "^20.3.2",
+    "@angular/compiler-cli": "^20.3.2",
+    "@cypress/schematic": "^2.5.2",
+    "@types/jasmine": "~5.1.7",
+    "@types/jasminewd2": "^2.0.13",
+    "@types/node": "^22.14.0",
+    "hads": "^3.0.3",
+    "https-proxy-agent": "^7.0.5",
+    "husky": "^9.1.4",
+    "jasmine-core": "~5.6.0",
+    "karma": "~6.4.0",
+    "karma-chrome-launcher": "~3.2.0",
+    "karma-coverage": "~2.2.0",
+    "karma-jasmine": "~5.1.0",
+    "karma-jasmine-html-reporter": "~2.1.0",
+    "prettier": "^3.5.3",
+    "pretty-quick": "^4.0.0",
+    "ts-node": "^10.9.2",
+    "typescript": "~5.9.2"
+>>>>>>> d18018ec3a7cc6176c185791b12725565c1de054
   },
   "prettier": {
     "printWidth": 100,
@@ -29,14 +102,17 @@
   "lint-staged": {
     "src/**/*.{ts,html,scss,css,json}": [
       "prettier --write"
-    ],
-    "src/**/*.ts": [
-      "ng lint --fix"
+    ]
+  },
+  "commitlint": {
+    "extends": [
+      "@commitlint/config-conventional"
     ]
   },
   "private": true,
   "packageManager": "npm@11.6.2",
   "dependencies": {
+    "@angular/animations": "^21.1.2",
     "@angular/cdk": "^21.1.2",
     "@angular/common": "^21.1.2",
     "@angular/compiler": "^21.1.2",
@@ -45,19 +121,16 @@
     "@angular/material": "^21.1.2",
     "@angular/material-moment-adapter": "^21.1.2",
     "@angular/platform-browser": "^21.1.2",
-    "@angular/platform-server": "^21.1.2",
     "@angular/router": "^21.1.2",
-    "@angular/ssr": "^21.1.2",
     "@ngx-translate/core": "^17.0.0",
     "@ngrx/signals": "^21.0.1",
     "@ngrx/operators": "^21.0.1",
     "@ngx-translate/http-loader": "^17.0.0",
     "bootstrap": "^5.3.8",
     "bootstrap-icons": "^1.13.1",
-    "express": "^5.1.0",
     "ngx-mat-select-search": "^8.0.4",
     "ngx-spinner": "^19.0.0",
-    "ngx-toastr-notifier": "^22.0.0",
+    "ngx-toastr-notifier": "^21.0.11",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0"
   },
@@ -65,12 +138,14 @@
     "@angular/build": "^21.1.2",
     "@angular/cli": "^21.1.2",
     "@angular/compiler-cli": "^21.1.2",
-    "@types/express": "^5.0.1",
+    "@commitlint/cli": "^20.1.0",
+    "@commitlint/config-conventional": "^20.0.0",
     "@types/node": "^20.17.19",
     "hads": "^3.0.3",
     "husky": "^9.1.7",
     "jsdom": "^27.1.0",
     "lint-staged": "^16.2.7",
+    "prettier": "^3.6.2",
     "typescript": "~5.9.2",
     "vitest": "^4.0.8"
   }

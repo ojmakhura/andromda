@@ -20,7 +20,16 @@
         <conditions type="or">
             <condition id="transactionPersistenceType" equal="ejb"/>
             <condition id="transactionPersistenceType" equal="ejb3"/>
-            <output>core/META-INF/ejb-jar.xml</output>
+            <output>core/target/classes/META-INF/ejb-jar.xml</output>
+        </conditions>
+        <!-- Must come before the generic 'core' conditions, the first matching conditions win -->
+        <conditions>
+            <condition id="spring" equal="true"/>
+            <output>mda/src/main/config/mappings/SpringMergeMappings.xml.vsl</output>
+            <output>core/src/main/resources/db/db.changelog-master.xml.vsl</output>
+            <output>core/src/main/java/$stringUtils.replace(${applicationPackage}, '.', '/')/${stringUtils.capitalize($applicationId)}Specifications.java.vsl</output>
+            <output>core/src/main/java/$stringUtils.replace(${applicationPackage}, '.', '/')/config/LiquibaseConfig.java.vsl</output>
+            <output>core/src/test/java/$stringUtils.replace(${applicationPackage}, '.', '/')/CoreTestApplication.java.vsl</output>
         </conditions>
         <conditions type="or">
             <condition id="transactionPersistenceType" notEqual="none"/>
@@ -30,7 +39,6 @@
         <conditions>
             <condition id="jsf" equal="true"/>
             <output patterns="**/*">web/</output>
-            <output>mda/src/main/config/mappings/WebMergeMappings.xml.vsl</output>
             <output>web/src/main/resources/META-INF/context.xml.vsl</output>
             <output>web/target/${applicationId}-${applicationVersion}/target/src/WEB-INF/web.xml</output>
             <output>web/target/${applicationId}-web-${applicationVersion}/target/src/WEB-INF/web.xml</output>
@@ -49,16 +57,19 @@
         </conditions>
         <conditions>
             <condition id="springws" equal="true"/>
-            <output>webservice/src/main/java/$stringUtils.replace(${applicationPackage}, '.', '/')/exception/FallbackExceptionHandler.java.vsl</output>
-            <output>webservice/src/main/java/$stringUtils.replace(${applicationPackage}, '.', '/')/exception/ValidationMapping.java.vsl</output>
+            <output>webservice/src/main/java/$stringUtils.replace(${applicationPackage}, '.', '/')/FallbackExceptionHandler.java.vsl</output>
+            <output>webservice/src/main/java/$stringUtils.replace(${applicationPackage}, '.', '/')/ValidationMapping.java.vsl</output>
             <output>webservice/src/main/java/$stringUtils.replace(${applicationPackage}, '.', '/')/SpringRestApplication.java.vsl</output>
+            <output>webservice/src/main/java/$stringUtils.replace(${applicationPackage}/exception, '.', '/')/GlobalExceptionHandler.java.vsl</output>
+            <output>webservice/src/main/java/$stringUtils.replace(${applicationPackage}/exception, '.', '/')/ResourceNotFoundException.java.vsl</output>
+            <output>webservice/src/main/java/$stringUtils.replace(${applicationPackage}/exception, '.', '/')/BadRequestException.java.vsl</output>
             <output>webservice/src/test/java/$stringUtils.replace(${applicationPackage}, '.', '/')/SpringRestApplicationTests.java.vsl</output>
             <output>webservice/src/main/java/$stringUtils.replace(${applicationPackage}, '.', '/')/config/SpringRestConfiguration.java.vsl</output>
-            <output>webservice/src/main/resources/application.properties.vsl</output>
+            <output>webservice/src/main/resources/application.yml.vsl</output>
         </conditions>
         <conditions type="and">
-            <condition id="secure" notEqual="false"/>
-            <condition id="springws" notEqual="true"/>
+            <condition id="secure" equal="true"/>
+            <condition id="springws" equal="true"/>
             <output>webservice/src/main/java/$stringUtils.replace(${applicationPackage}, '.', '/')/config/SpringSecurityConfiguration.java.vsl</output>
         </conditions>
         <conditions>
@@ -66,8 +77,6 @@
             <output>thymeleaf/src/main/java/$stringUtils.replace(${applicationPackage}, '.', '/')/${stringUtils.capitalize($applicationId)}WebApplication.java.vsl</output>
             <output>thymeleaf/src/main/java/$stringUtils.replace(${applicationPackage}, '.', '/')/${stringUtils.capitalize($applicationId)}WebApplicationConfig.java.vsl</output>
             <output>thymeleaf/src/main/java/$stringUtils.replace(${applicationPackage}, '.', '/')/SelectItem.java.vsl</output>
-            <output>thymeleaf/target/src/main/resources/application.properties.vsl</output>
-            <output>thymeleaf/target/src/main/resources/custom_messages.properties.vsl</output>
         </conditions>
         <conditions type="and">
             <condition id="webservice" notEqual="none"/>
@@ -80,20 +89,11 @@
             <condition id="webserviceStack" equal="cxf"/>
             <output patterns="**/*">CXF/</output>
         </conditions>
-        <conditions type="and">
-            <condition id="war" equal="true"/>
-            <condition id="webservice" notEqual="none"/>
-            <condition id="springws" notEqual="true"/>
+        <!-- WebMergeMappings.xml is referenced by the jsf2/seam and thymeleaf namespaces in andromda.xml -->
+        <conditions type="or">
+            <condition id="jsf" equal="true"/>
+            <condition id="thymeleaf" equal="true"/>
             <output>mda/src/main/config/mappings/WebMergeMappings.xml.vsl</output>
-        </conditions>
-        <conditions>
-            <condition id="spring" equal="true"/>
-            <output>mda/src/main/config/mappings/SpringMergeMappings.xml.vsl</output>
-            <output>core/src/main/resources/db/db.changelog-master.xml.vsl </output>
-            <output>core/src/main/java/$stringUtils.replace(${applicationPackage}, '.', '/')/SharedAutoConfiguration.java.vls</output>
-            <output>core/src/main/java/$stringUtils.replace(${applicationPackage}, '.', '/')/${stringUtils.capitalize($applicationId)}Specifications.java.vsl</output>
-            <output>core/src/main/java/$stringUtils.replace(${applicationPackage}, '.', '/')//LiquibaseConfig.java.vsl</output>
-            <output>core/src/test/main/java/$stringUtils.replace(${applicationPackage}, '.', '/')/CoreTestApplication.java.vsl</output>
         </conditions>
         <conditions type="and">
             <condition id="model" present="false"/>
@@ -134,6 +134,10 @@
         <conditions>
             <condition id="thymeleaf" equal="true"/>
             <output patterns="**/*">thymeleaf/</output>
+        </conditions>
+        <conditions>
+            <condition id="webservice" notEqual="none"/>
+            <output patterns="**/*">webservice/</output>
         </conditions>
     </conditionalOutput>
     <mappings>
@@ -187,7 +191,7 @@
         </mapping>
         <mapping>
             <from>core/ApplicationCoreTestApplication.java.vsl</from>
-            <to>core/src/test/main/java/$stringUtils.replace(${applicationPackage}, '.', '/')/CoreTestApplication.java.vsl</to>
+            <to>core/src/test/java/$stringUtils.replace(${applicationPackage}, '.', '/')/CoreTestApplication.java.vsl</to>
         </mapping>
         <mapping>
             <from>app/src/main/config/jboss-datasource.xml.vsl</from>
@@ -226,80 +230,30 @@
             <to>CXF/target/${applicationId}-CXF-${applicationVersion}/WEB-INF/web.xml</to>
         </mapping>
         
-        <!-- Angular -->
-        <!-- <mapping>
-            <from>angular/src/main/java/SpringApplication.java.vsl</from>
-            <to>angular/src/main/java/$stringUtils.replace(${applicationPackage}, '.', '/')/${stringUtils.capitalize($applicationId)}AngularApplication.java.vsl</to>
-        </mapping>
-        <mapping>
-            <from>angular/src/test/SpringApplicationTest.java.vsl</from>
-            <to>angular/src/test/java/$stringUtils.replace(${applicationPackage}, '.', '/')/${stringUtils.capitalize($applicationId)}AngularApplicationTests.java.vsl</to>
-        </mapping> -->
-        <mapping>
-            <from>angular/src/app/app.component.ts.vsl</from>
-            <to>angular/src/app/app.component.ts.vsl</to>
-        </mapping>
-        <mapping>
-            <from>angular/src/app/app.component.spec.ts.vsl</from>
-            <to>angular/src/app/app.component.spec.ts.vsl</to>
-        </mapping>
-        <mapping>
-            <from>angular/src/app/app.component.css.vsl</from>
-            <to>angular/src/app/app.component.css.vsl</to>
-        </mapping>
-        <mapping>
-            <from>angular/src/app/app.component.html.vsl</from>
-            <to>angular/src/app/app.component.html.vsl</to>
-        </mapping>
-        <mapping>
-            <from>angular/public/manifest.webmanifest.vsl</from>
-            <to>angular/public/manifest.webmanifest.vsl</to>
-        </mapping>
-        <mapping>
-            <from>angular/README.md.vsl</from>
-            <to>angular/README.md.vsl</to>
-        </mapping>
-        <mapping>
-            <from>angular/.yo-rc.json.vsl</from>
-            <to>angular/.yo-rc.json.vsl</to>
-        </mapping>
-        <mapping>
-            <from>angular/package.json.vsl</from>
-            <to>angular/package.json.vsl</to>
-        </mapping>
-        <mapping>
-            <from>angular/angular.json.vsl</from>
-            <to>angular/angular.json.vsl</to>
-        </mapping>
-        <mapping>
-            <from>angular/src/translations/en-US.json.vsl</from>
-            <to>angular/src/translations/en-US.json.vsl</to>
-        </mapping>
-        <mapping>
-            <from>angular/src/index.html.vsl</from>
-            <to>angular/src/index.html.vsl</to>
-        </mapping>
-        <mapping>
-            <from>angular/src/manifest.webmanifest.vsl</from>
-            <to>angular/src/manifest.webmanifest.vsl</to>
-        </mapping>
-        <mapping>
-            <from>angular/docs/readme.md.vsl</from>
-            <to>angular/docs/readme.md.vsl</to>
-        </mapping>
-        		
 		<!-- Spring REST Webservices -->
         <mapping>
             <from>webservice/FallbackExceptionHandler.java.vsl</from>
-            <to>webservice/src/main/java/$stringUtils.replace(${applicationPackage}, '.', '/')/exception/FallbackExceptionHandler.java.vsl</to>
+            <to>webservice/src/main/java/$stringUtils.replace(${applicationPackage}, '.', '/')/FallbackExceptionHandler.java.vsl</to>
         </mapping>
         <mapping>
             <from>webservice/ValidationMapping.java.vsl</from>
-            <to>webservice/src/main/java/$stringUtils.replace(${applicationPackage}, '.', '/')/exception/ValidationMapping.java.vsl</to>
+            <to>webservice/src/main/java/$stringUtils.replace(${applicationPackage}, '.', '/')/ValidationMapping.java.vsl</to>
         </mapping>
         <mapping>
             <from>webservice/SpringRestApplication.java.vsl</from>
             <to>webservice/src/main/java/$stringUtils.replace(${applicationPackage}, '.', '/')/SpringRestApplication.java.vsl</to>
+        </mapping>
+        <mapping>
+            <from>webservice/GlobalExceptionHandler.java.vsl</from>
+            <to>webservice/src/main/java/$stringUtils.replace(${applicationPackage}/exception, '.', '/')/GlobalExceptionHandler.java.vsl</to>
+        </mapping>
+        <mapping>
+            <from>webservice/ResourceNotFoundException.java.vsl</from>
+            <to>webservice/src/main/java/$stringUtils.replace(${applicationPackage}/exception, '.', '/')/ResourceNotFoundException.java.vsl</to>
+        </mapping>
+        <mapping>
+            <from>webservice/BadRequestException.java.vsl</from>
+            <to>webservice/src/main/java/$stringUtils.replace(${applicationPackage}/exception, '.', '/')/BadRequestException.java.vsl</to>
         </mapping>
         <mapping>
             <from>webservice/SpringRestApplicationTests.java.vsl</from>
@@ -330,14 +284,6 @@
         <mapping>
             <from>thymeleaf/SelectItem.java.vsl</from>
             <to>thymeleaf/src/main/java/$stringUtils.replace(${applicationPackage}, '.', '/')/SelectItem.java.vsl</to>
-        </mapping>
-        <mapping>
-            <from>thymeleaf/application.properties.vsl</from>
-            <to>thymeleaf/target/src/main/resources/application.properties.vsl</to>
-        </mapping>
-        <mapping>
-            <from>thymeleaf/custom_messages.properties.vsl</from>
-            <to>thymeleaf/src/main/resources/custom_messages.properties.vsl</to>
         </mapping>
     </mappings>
     <instructions>readme.txt</instructions>
@@ -504,7 +450,7 @@ emf-uml22 for .uml files, rsm7 for .emx files)</text>
                     <response>pointbase</response>
                     <response>postgres</response>
                     <response>sybase</response>
-                    <response>sabdb</response>
+                    <response>sapdb</response>
                     <response>progress</response>
                     <response>derby</response>
                     <response>javadb</response>

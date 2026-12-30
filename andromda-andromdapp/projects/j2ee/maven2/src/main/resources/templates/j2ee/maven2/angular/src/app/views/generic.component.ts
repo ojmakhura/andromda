@@ -10,8 +10,18 @@ import { FieldTree, form, PathKind, SchemaPathTree } from '@angular/forms/signal
   imports: []
 })
 export abstract class GenericComponent<D> {
-  @Input() formData!: D;
-  formSignal = signal<D>(this.formData ?? this.createNewFormObject());
+  formSignal = signal<D>(this.createNewFormObject());
+
+  // Inputs are set after field initialisation, so push the bound value into the form signal
+  @Input() set formData(value: D | null | undefined) {
+    if (value != null) {
+      this.formSignal.set(value);
+    }
+  }
+  get formData(): D {
+    return this.formSignal();
+  }
+
   formObject: FieldTree<D> = form(this.formSignal, path => this.createValidators(path));
 
   constructor() {

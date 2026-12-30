@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { Shell } from './shell';
 import { provideRouter } from '@angular/router';
+import { provideTranslateService } from '@ngx-translate/core';
+import { Shell } from './shell';
 
 describe('Shell', () => {
   let component: Shell;
@@ -9,7 +10,7 @@ describe('Shell', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [Shell],
-      providers: [provideRouter([])]
+      providers: [provideRouter([]), provideTranslateService()]
     }).compileComponents();
 
     fixture = TestBed.createComponent(Shell);
@@ -21,19 +22,19 @@ describe('Shell', () => {
     expect(component).toBeTruthy();
   });
 
-  it('should render header', () => {
+  it('should render toolbar', () => {
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('.shell-header')).toBeTruthy();
+    expect(compiled.querySelector('.shell-toolbar')).toBeTruthy();
+  });
+
+  it('should render navigation drawer', () => {
+    const compiled = fixture.nativeElement as HTMLElement;
+    expect(compiled.querySelector('.shell-drawer')).toBeTruthy();
   });
 
   it('should render main content area', () => {
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('.shell-main')).toBeTruthy();
-  });
-
-  it('should render footer', () => {
-    const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('.shell-footer')).toBeTruthy();
+    expect(compiled.querySelector('.page-content')).toBeTruthy();
   });
 
   it('should have router-outlet', () => {

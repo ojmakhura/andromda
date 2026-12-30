@@ -1,5 +1,6 @@
 package org.andromda.metafacades.emf.uml22;
 
+import java.util.ArrayList;
 import java.util.Collection;
 import org.andromda.core.metafacade.MetafacadeConstants;
 import org.andromda.metafacades.uml.AttributeFacade;
@@ -62,9 +63,10 @@ public class EnumerationFacadeLogicImpl
     {
         // To Check: could be sufficient to return the collection of literals only
         //           without filtering
+        // copy the native literals: filtering the live EMF list would modify the model
         final Collection<? extends ModelElementFacade> literals =
             this.metaObject instanceof Enumeration
-            ? (Collection) ((Enumeration)this.metaObject).getOwnedLiterals()
+            ? new ArrayList(((Enumeration)this.metaObject).getOwnedLiterals())
             : CollectionUtils.collect(this.getAttributes(), UmlUtilities.ELEMENT_TRANSFORMER);
 
         CollectionUtils.filter(
@@ -93,9 +95,15 @@ public class EnumerationFacadeLogicImpl
         // To Check: could be sufficient to return the collection of attributes only
         //           without filtering
         // http://www.andromda.org/jira/browse/UMLMETA-87
-        final Collection variables = this.metaObject instanceof Enumeration
-                ? ((Enumeration)this.metaObject).getOwnedAttributes()
-                : CollectionUtils.collect(this.getAttributes(), UmlUtilities.ELEMENT_TRANSFORMER);
+        if (this.metaObject instanceof Enumeration)
+        {
+            // native UML2 enumeration: literals are EnumerationLiterals, so every owned attribute
+            // is a member variable. Collect into a new list, filtering the live EMF list would modify the model.
+            return CollectionUtils.collect(
+                ((Enumeration)this.metaObject).getOwnedAttributes(),
+                UmlUtilities.ELEMENT_TRANSFORMER);
+        }
+        final Collection variables = CollectionUtils.collect(this.getAttributes(), UmlUtilities.ELEMENT_TRANSFORMER);
 
         CollectionUtils.filter(
             variables,

@@ -14,7 +14,7 @@ export class TranslationService {
     this.translate.setDefaultLang('en');
     
     // Get browser language or use stored preference
-    const browserLang = localStorage.getItem('language') || this.translate.getBrowserLang() || 'en';
+    const browserLang = globalThis.localStorage?.getItem('language') || this.translate.getBrowserLang() || 'en';
     const lang = ['en', 'es', 'fr'].includes(browserLang) ? browserLang : 'en';
     
     this.translate.use(lang);
@@ -22,7 +22,7 @@ export class TranslationService {
 
   setLanguage(lang: string) {
     this.translate.use(lang);
-    localStorage.setItem('language', lang);
+    globalThis.localStorage?.setItem('language', lang);
   }
 
   getCurrentLanguage(): string {

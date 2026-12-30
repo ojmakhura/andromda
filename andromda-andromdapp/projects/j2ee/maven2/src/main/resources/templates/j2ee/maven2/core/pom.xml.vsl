@@ -221,6 +221,7 @@
             <artifactId>javassist</artifactId>
         </dependency>
 #end
+<<<<<<< HEAD
         ## <dependency>
         ##     <groupId>org.slf4j</groupId>
         ##     <artifactId>slf4j-api</artifactId>
@@ -229,6 +230,18 @@
         ##     <groupId>org.slf4j</groupId>
         ##     <artifactId>slf4j-log4j12</artifactId>
         ## </dependency>
+=======
+#if ($ear && !$cxf)
+        <dependency>
+            <groupId>org.slf4j</groupId>
+            <artifactId>slf4j-api</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.slf4j</groupId>
+            <artifactId>slf4j-log4j12</artifactId>
+        </dependency>
+>>>>>>> d18018ec3a7cc6176c185791b12725565c1de054
+#end
 #end
         <dependency>
             <groupId>commons-beanutils</groupId>
@@ -252,10 +265,12 @@
             <groupId>commons-io</groupId>
             <artifactId>commons-io</artifactId>
         </dependency>
+#if ($ear && !$cxf)
         <dependency>
             <groupId>commons-logging</groupId>
             <artifactId>commons-logging</artifactId>
         </dependency>
+#end
         <dependency>
             <groupId>org.apache.commons</groupId>
             <artifactId>commons-lang3</artifactId>
@@ -315,6 +330,7 @@
             <groupId>org.javassist</groupId>
             <artifactId>javassist</artifactId>
         </dependency>
+<<<<<<< HEAD
         ## <dependency>
         ##     <groupId>org.slf4j</groupId>
         ##     <artifactId>slf4j-api</artifactId>
@@ -323,6 +339,8 @@
         ##     <groupId>org.slf4j</groupId>
         ##     <artifactId>slf4j-log4j12</artifactId>
         ## </dependency>
+=======
+>>>>>>> d18018ec3a7cc6176c185791b12725565c1de054
 #end
 #end
 #if ($jbossSeam.equals("no"))

@@ -8,6 +8,8 @@ import {
   ViewChild,
   signal,
   Signal,
+  linkedSignal,
+  WritableSignal,
   OnDestroy,
   linkedSignal,
 } from "@angular/core";
@@ -86,6 +88,7 @@ import { $import.name } from '@${import.filePath}';
 #end
 #end
 #end
+<<<<<<< HEAD
 import { SearchObject } from '@models/search-object';
 import { GenericComponent } from "@views/generic.component";
 
@@ -99,6 +102,16 @@ export class $stringUtils.capitalize(${component.formName}) {
 #if ($attribute.inputSelect)
     ${attribute.name}Filter: ${attribute.getterSetterTypeName} | null = null;
 #end
+=======
+import { SearchObject } from '@app/model/search-object';
+import { GenericComponent } from "@app/view/generic.component";
+import { Page } from '@app/model/page.model';
+
+export class $stringUtils.capitalize(${component.formName}) {
+#foreach($attribute in $component.attributes)
+    ${attribute.name}?: ${attribute.getterSetterTypeName};
+
+>>>>>>> d18018ec3a7cc6176c185791b12725565c1de054
 #end
 }
 #set( $signalName = $stringUtils.uncapitalize(${component.name}) + "Signal" )

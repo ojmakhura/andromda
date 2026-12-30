@@ -199,7 +199,7 @@ public class UmlUtilities
      *
      * @param metaClass The meta class we're looking for its instances
      * @param models     The models where we're searching
-     * @return a list of objects owned by model, instance of metaClass
+     * @return a new list of objects owned by model, instance of metaClass
      */
     public static List<? extends EObject> getAllMetaObjectsInstanceOf(
         final Class metaClass,
@@ -241,7 +241,8 @@ public class UmlUtilities
         }
         ALL_META_OBJECTS_CACHE.put(metaClass.getCanonicalName(), metaObjects);
 
-        return metaObjects;
+        // return a copy so callers can't modify the cached list
+        return new ArrayList<EObject>(metaObjects);
     }
 
     /**

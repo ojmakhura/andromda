@@ -76,13 +76,16 @@ public abstract class ${serviceName}Base implements ${serviceName} {
 
 #end
 #foreach ($operation in $service.allowedOperations)
+<<<<<<< HEAD
 
 #set ($responseStatus = $operation.restResponseStatus)
 #set ($restPath = ${operation.restPath})
     ## $webServiceUtils.getRequestType(${operation.restRequestType})(#if($restPath.length() > 0)"${operation.restPath}"#end)
+=======
+>>>>>>> d18018ec3a7cc6176c185791b12725565c1de054
 #if($operation.returnTypePresent)
 #set ($returnType = "#if($operation.returnType.primitive)$operation.returnType.wrapperName#else$operation.getterSetterReturnTypeName#end")
-#set ($return = "org.springframework.http.ResponseEntity<$returnType>")
+#set ($return = "org.springframework.http.ResponseEntity<${returnType}>")
 #else
 #set ($return = "void")
 #end
@@ -101,7 +104,11 @@ public abstract class ${serviceName}Base implements ${serviceName} {
 #set ($handle = "handle")
 #if($operation.returnTypePresent)
 #set ($returnType = "#if($operation.returnType.primitive)$operation.returnType.wrapperName#else$operation.getterSetterReturnTypeName#end")
+<<<<<<< HEAD
 #set ($return = "org.springframework.http.ResponseEntity<$returnType>")
+=======
+#set ($return = "org.springframework.http.ResponseEntity<${returnType}>")
+>>>>>>> d18018ec3a7cc6176c185791b12725565c1de054
 #else
 #set ($return = "void")
 #end
