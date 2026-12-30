@@ -403,16 +403,10 @@
                     (i.e. Security Services}
                 </documentation>
             </property>
-<<<<<<< HEAD
             <property name="applicationPackage" required="true">
                 <documentation>
                     The id of the application (this is used as the display
                     name of the application).
-=======
-            <property name="applicationPackage">
-                <documentation>
-                    The packlage of the application that this service will run within
->>>>>>> d18018ec3a7cc6176c185791b12725565c1de054
                 </documentation>
             </property>
             <property name="wsdlSoapAddress" required="false">
