@@ -132,12 +132,6 @@
                     all output will overwritten.
                 </documentation>
             </property>
-            <property name="springRestService" required="false">
-                <default>false</default>
-                <documentation>
-                    Whether this is a spring rest service
-                </documentation>
-            </property>
             <property name="axisVersion" required="false">
                 <default>1</default>
                 <documentation>
